@@ -20,8 +20,7 @@ string TextFormatter::format(const string& text) {
 
 string TextFormatter::transform(const string& text) {
     cout << "TextFormatter::transform" << endl;
-    // TODO: implement
-    return "";
+    return text;
 }
 
 string TextFormatter::info() {
@@ -40,10 +39,8 @@ PaddingFormatter::PaddingFormatter(string name,
 
 string PaddingFormatter::transform(const string& text) {
     cout << "PaddingFormatter::transform" << endl;
-
-    // TODO: call TextFormatter::transform
-	// Do modifications
-
+    string baseText = TextFormatter::transform(text);
+    return string(m_padding, ' ') + baseText;
     return "";
 }
 
@@ -51,15 +48,15 @@ string PaddingFormatter::transform(const string& text) {
 /* =========================
    BorderFormatter
    ========================= */
-BorderFomatter::BorderFormatter(string name,
+BorderFormatter::BorderFormatter(string name,
                                  int padding,
-                                 char borderChar):PaddingFormatter(padding), m_char(borderChar)
+                                 char borderChar): PaddingFormatter(name, padding), m_borderChar(borderChar)
 {
 } 
 
 string BorderFormatter::transform(const string& text) {
     cout << "BorderFormatter::transform" << endl;
-
+    string baseText = PaddingFormatter::transform(text);
     // TODO: call PaddingFormatter::transform
     // Do modifications
     return "";
